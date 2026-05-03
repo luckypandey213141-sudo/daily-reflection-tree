@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Reflection Tree — DeepThought</title>
+  <meta name="description" content="An end-of-day deterministic reflection tool that walks you through three psychological axes: Agency, Orientation, and Radius of Concern." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="ambient-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <header id="top-bar">
+      <div id="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Reflection Tree</span>
+      </div>
+      <div id="axis-tracker">
+        <div class="axis-pip" data-axis="1" id="pip-1" title="Axis 1: Locus">
+          <span class="pip-label">Agency</span>
+        </div>
+        <div class="axis-pip" data-axis="2" id="pip-2" title="Axis 2: Orientation">
+          <span class="pip-label">Contribution</span>
+        </div>
+        <div class="axis-pip" data-axis="3" id="pip-3" title="Axis 3: Radius">
+          <span class="pip-label">Perspective</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="card-container">
+        <div id="card" class="card">
+          <div id="node-type-badge" class="badge"></div>
+          <div id="card-text" class="card-text"></div>
+          <div id="options-container" class="options-container"></div>
+          <div id="action-area" class="action-area">
+            <button id="continue-btn" class="btn-continue" style="display:none">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="progress-bar-wrap">
+        <div id="progress-bar"></div>
+      </div>
+    </main>
+
+    <div id="summary-overlay" class="overlay" style="display:none">
+      <div class="overlay-content">
+        <div class="overlay-header">
+          <span class="overlay-icon">✦</span>
+          <h2>Your Reflection</h2>
+        </div>
+        <div id="summary-body"></div>
+        <div class="axis-cards" id="axis-cards"></div>
+        <div class="nudge-box" id="nudge-box"></div>
+        <button id="end-btn" class="btn-end">Close Session</button>
+      </div>
+    </div>
+
+    <div id="end-screen" style="display:none">
+      <div class="end-content">
+        <div class="end-icon">◈</div>
+        <p class="end-quote" id="end-quote"></p>
+        <p class="end-sub">Rest well. See you tomorrow.</p>
+        <button id="restart-btn" class="btn-restart">Start a new reflection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="agent.js"></script>
+</body>
+</html>
